@@ -10,6 +10,6 @@ with open('data/games.csv', encoding='utf-8') as file:
             'Release date': row['Release date'],
             'Sells': int(row['Sells']),
             'Price': float(row['Price'].replace(',', '.')),
-            'Genres': row['Genres']
+            'Genre': row['Genres']
         }
         data.append(clean_row)

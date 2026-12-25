@@ -12,7 +12,7 @@ def avg_price(data):
 def most_pop_genre(data):
     genres = {}
     for game in data:
-        genre = game['Genres']
+        genre = game['Genre']
         genres[genre] = genres.get(genre, 0) + game['Sells']
     return max(genres, key=genres.get)
 
@@ -20,8 +20,16 @@ def least_pop_genre_in_2010(data):
     genres = {}
     for game in data:
         if game['Release date'].split(',')[1].strip() == '2010':
-            genre = game['Genres']
-            genres[genre] = genres.get(genre, 0) + 1
+            genre = game['Genre']
+            genres[genre] = genres.get(genre, 0) + game['Sells']
     return min(genres, key=genres.get)
 
+def avg_genre_gains(data, genre):
+    cnt = 0
+    gain = 0
+    for game in data:
+        if game['Genre'] == genre:
+            cnt += 1
+            gain += game['Price'] * game['Sells']
+    return round(gain / cnt * 0.7)
 
