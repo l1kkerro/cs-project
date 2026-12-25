@@ -33,3 +33,12 @@ def avg_genre_gains(data, genre):
             gain += game['Price'] * game['Sells']
     return round(gain / cnt * 0.7)
 
+def avg_gain(data):
+    cnt = 0
+    gain = 0
+    for game in data:
+        cnt += 1
+        gain += game['Price'] * game['Sells']
+    return round(gain / cnt * 0.7)
+
+print(avg_gain(data))
