@@ -41,4 +41,12 @@ def avg_gain(data):
         gain += game['Price'] * game['Sells']
     return round(gain / cnt * 0.7)
 
-print(avg_gain(data))
+with open('results/answers.txt', 'w', encoding='utf-8') as file:
+    file.write(
+f'Строк в файле: {len(data)}\n\
+Средняя цена игры: {avg_price(data)}$\n\
+Самый популярный жанр: {most_pop_genre(data)}\n\
+Наименее популярный жанр в 2010: {least_pop_genre_in_2010(data)}\n\
+Средняя выручка жанра "Adventure": {avg_genre_gains(data, 'Adventure')}$\n\
+Средняя выручка жанра "Casual": {avg_genre_gains(data, 'Casual')}$\n\
+Средний доход с игры: {avg_gain(data)}$')
