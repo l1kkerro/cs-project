@@ -1,6 +1,6 @@
 import csv
 
-games = []
+data = []
 
 with open('data/games.csv', encoding='utf-8') as file:
     reader = csv.DictReader(file, delimiter=',')
@@ -12,4 +12,4 @@ with open('data/games.csv', encoding='utf-8') as file:
             'Price': float(row['Price'].replace(',', '.')),
             'Genres': row['Genres']
         }
-        games.append(clean_row)
+        data.append(clean_row)
