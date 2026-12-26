@@ -1,8 +1,8 @@
 import sys
 from pathlib import Path
 
-sys.path.append(str(Path(__file__).resolve().parent / "src"))
+sys.path.append(str(Path(__file__).parent / "src"))
 
-from src import analysis
-from src import numpy_module
-from src import matplot_module
+import analysis
+import numpy_module
+import matplot_module
