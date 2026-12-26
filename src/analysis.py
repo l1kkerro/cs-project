@@ -50,5 +50,3 @@ f'Строк в файле: {len(data)}\n\
 Средняя выручка жанра "Adventure": {avg_genre_gains(data, 'Adventure')}$\n\
 Средняя выручка жанра "Casual": {avg_genre_gains(data, 'Casual')}$\n\
 Средний доход с игры: {avg_gain(data)}$')
-
-
